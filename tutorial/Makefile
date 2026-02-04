@@ -1,7 +1,8 @@
 # Run the app in debug mode on port 8000
 run:
 	flask --app flaskr init-db
-	flask --app flaskr run --debug
+	#flask --app flaskr run --debug
+	flask --app flaskr:create_app run --debug
 
 # Register several users with the app
 users:

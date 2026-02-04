@@ -10,11 +10,10 @@ from flask import session
 from flask import url_for
 from werkzeug.security import check_password_hash
 from werkzeug.security import generate_password_hash
-
+from flask import abort
 from flaskr.db import get_db
 
-bp = Blueprint("auth", __name__, url_prefix="/auth")
-
+bp = Blueprint("auth", __name__)
 
 def login_required(view):
     """View decorator that redirects anonymous users to the login page."""
@@ -41,6 +40,15 @@ def load_logged_in_user():
         g.user = (
             get_db().execute("SELECT * FROM user WHERE id = ?", (user_id,)).fetchone()
         )
+
+
+@bp.route("/list", methods=("GET",))
+def list_users():
+    db = get_db()
+    users = db.execute(
+            'SELECT id, username FROM user ORDER BY id DESC'
+            ).fetchall()
+    return render_template('auth/list.html', users=users)
 
 
 @bp.route("/register", methods=("GET", "POST"))
