@@ -13,7 +13,7 @@ from werkzeug.security import generate_password_hash
 from flask import abort
 from flaskr.db import get_db
 
-bp = Blueprint("auth", __name__)
+bp = Blueprint("auth", __name__, url_prefix='/auth')
 
 def login_required(view):
     """View decorator that redirects anonymous users to the login page."""
@@ -46,7 +46,7 @@ def load_logged_in_user():
 def list_users():
     db = get_db()
     users = db.execute(
-            'SELECT id, username FROM user ORDER BY id DESC'
+            'SELECT id, username FROM user ORDER BY id ASC'
             ).fetchall()
     return render_template('auth/list.html', users=users)
 

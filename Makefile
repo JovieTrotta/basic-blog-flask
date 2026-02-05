@@ -1,21 +1,21 @@
 # Run the app in debug mode on port 8000
 run:
-	flask --app flaskr init-db
-	#flask --app flaskr run --debug
-	flask --app flaskr:create_app run --debug
+	cd tutorial; flask --app flaskr init-db
+	cd tutorial; flask --app flaskr run --debug --port 8000
+	#flask --app flaskr:create_app run --debug
 
 # Register several users with the app
 users:
 
-	curl -X POST http://127.0.0.1:5000/auth/register \
+	curl -X POST http://127.0.0.1:8000/auth/register \
 		-H "Content-Type: application/x-www-form-urlencoded" \
 		-d "username=anthony" \
 		-d "password=anthonypass"
-	curl -X POST http://127.0.0.1:5000/auth/register \
+	curl -X POST http://127.0.0.1:8000/auth/register \
 		-H "Content-Type: application/x-www-form-urlencoded" \
 		-d "username=jovienne" \
 		-d "password=joviennepass"
-	curl -X POST http://127.0.0.1:5000/auth/register \
+	curl -X POST http://127.0.0.1:8000/auth/register \
 		-H "Content-Type: application/x-www-form-urlencoded" \
 		-d "username=bronson" \
 		-d "password=bronsonpass"
